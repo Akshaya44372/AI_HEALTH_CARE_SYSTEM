@@ -59,11 +59,48 @@ from reports.recovery_report import RecoveryReport
 # -----------------------------------
 
 st.set_page_config(
-    page_title="AI Healthcare System",
-    page_icon="🏥",
-    layout="wide"
+    page_title="AI Healthcare Dashboard",
+    page_icon="🩺",
+    layout="wide",
+    initial_sidebar_state="expanded"
 )
 
+st.markdown("""
+            
+<style>
+
+.main {
+    background-color: #f8fafc;
+}
+
+h1, h2, h3 {
+    color: #0f172a;
+}
+
+.stButton > button {
+    width: 100%;
+    border-radius: 12px;
+    height: 48px;
+    font-weight: bold;
+}
+
+[data-testid="metric-container"] {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.08);
+}
+
+section[data-testid="stSidebar"] {
+    background-color: #0F172A;
+}
+
+section[data-testid="stSidebar"] * {
+    color: white;
+}
+
+</style>
+""", unsafe_allow_html=True)
 # -----------------------------------
 # OBJECTS
 # -----------------------------------
@@ -121,7 +158,13 @@ recovery_report_obj = RecoveryReport()
 # SIDEBAR
 # -----------------------------------
 
-st.sidebar.title("🏥 AI Healthcare System")
+st.sidebar.title("🩺 AI Healthcare")
+
+st.sidebar.markdown("---")
+
+st.sidebar.success(
+    "Smart Hospital Dashboard"
+)
 
 menu = [
     "Home",
@@ -155,12 +198,34 @@ choice = st.sidebar.selectbox(
 
 if choice == "Home":
 
-    st.title(
-        "AI-Powered Healthcare Prediction & Resource Management System"
+    st.title("🩺 AI-Powered Healthcare Dashboard")
+
+    st.markdown(
+        "### Healthcare Prediction & Resource Management System"
     )
 
+    col1, col2, col3, col4 = st.columns(4)
+
+    with col1:
+        st.metric("Patients", "500")
+
+    with col2:
+        st.metric("Doctors", "50")
+
+    with col3:
+        st.metric("Appointments", "1200")
+
+    with col4:
+        st.metric("Beds Available", "80")
+
+    st.markdown("---")
+
     st.success(
-        "System Running Successfully"
+        "Welcome to the Smart Healthcare Management Platform"
+    )
+
+    st.info(
+        "Manage Patients, Doctors, Appointments, AI Predictions, Reports and Analytics."
     )
 
 # -----------------------------------
